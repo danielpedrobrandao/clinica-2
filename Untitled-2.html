@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMINA | Arquetipia Estética</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500;600&family=Montserrat:wght@200;400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #0a0a0a; /* Preto profundo */
+            --text-main: #f4f4f4;
+            --text-muted: #a0a0a0;
+            --accent: #e1b382; /* Dourado envelhecido suave */
+            --serif: 'Cormorant Garamond', serif;
+            --sans: 'Montserrat', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background-color: var(--bg); 
+            color: var(--text-main); 
+            font-family: var(--sans); 
+            font-weight: 200;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* --- Nav Minimalista --- */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 30px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(10,10,10,1), rgba(10,10,10,0));
+        }
+
+        .logo { 
+            font-family: var(--serif); 
+            font-size: 2rem; 
+            font-weight: 300; 
+            letter-spacing: 4px; 
+            color: var(--text-main); 
+            text-decoration: none;
+        }
+
+        nav a { 
+            margin-left: 30px; 
+            text-decoration: none; 
+            color: var(--text-muted); 
+            font-size: 0.8rem; 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+            transition: 0.4s; 
+        }
+        nav a:hover { color: var(--accent); }
+
+        /* --- Hero Section: Impacto Visual --- */
+        .hero {
+            height: 100vh;
+            display: flex; align-items: center;
+            padding: 0 10%;
+            background: 
+                linear-gradient(to right, rgba(10,10,10,0.9) 30%, rgba(10,10,10,0) 70%),
+                url('https://images.unsplash.com/photo-1612330635390-e51c89366e85?q=80&w=2000') center/cover;
+        }
+
+        .hero-content { max-width: 600px; }
+        
+        .hero-content h1 { 
+            font-family: var(--serif); 
+            font-size: 4.5rem; 
+            line-height: 1.1; 
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+        
+        .hero-content h1 span { color: var(--accent); font-style: italic; }
+
+        .hero-content p { 
+            color: var(--text-muted); 
+            font-size: 1.1rem; 
+            margin-bottom: 40px; 
+            max-width: 400px;
+        }
+
+        .btn-reveal {
+            display: inline-block;
+            padding: 15px 40px;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+            transition: 0.5s;
+            position: relative; overflow: hidden;
+        }
+
+        .btn-reveal:hover { color: var(--bg); background-color: var(--accent); }
+
+        /* --- Seções Conceituais (Assimétricas) --- */
+        .section { padding: 120px 10%; }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .concept-text { position: relative; }
+        .concept-text h2 { 
+            font-family: var(--serif); 
+            font-size: 3rem; 
+            font-weight: 300; 
+            margin-bottom: 30px; 
+            line-height: 1.2;
+        }
+        .concept-text h2 span { display: block; font-size: 1.5rem; color: var(--accent); }
+
+        .concept-img {
+            width: 100%; height: 600px;
+            background: url('https://images.unsplash.com/photo-1598454441315-7798363675e2?q=80&w=1000') center/cover;
+            filter: grayscale(100%);
+            transition: 0.6s;
+            border-radius: 2px;
+        }
+        .concept-img:hover { filter: grayscale(0%); transform: scale(1.02); }
+
+        /* --- Serviços: Lista de Desejo --- */
+        .services-list {
+            margin-top: 80px;
+            border-top: 1px solid #333;
+        }
+
+        .service-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 40px 0;
+            border-bottom: 1px solid #333;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .service-item:hover { background-color: #111; padding-left: 20px; }
+
+        .service-item h3 { font-family: var(--serif); font-size: 1.8rem; font-weight: 400; }
+        .service-item span { color: var(--accent); font-family: var(--serif); font-style: italic; }
+
+        /* --- Horários Minimalistas --- */
+        .time-section {
+            background-color: #0f0f0f;
+            text-align: center;
+        }
+
+        .time-wrap {
+            max-width: 600px; margin: 0 auto;
+            font-family: var(--serif);
+            font-size: 1.4rem;
+        }
+
+        .time-wrap p { margin-bottom: 15px; border-bottom: 1px solid #222; padding-bottom: 15px;}
+
+        /* --- Botão WhatsApp Flutuante (Interatividade & Conversão) --- */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px; height: 60px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            z-index: 2000;
+            text-decoration: none;
+            transition: 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-btn:hover { transform: scale(1.1); background-color: #1ebd5e; }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        footer {
+            padding: 50px 10%;
+            text-align: center;
+            border-top: 1px solid #222;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.8rem; }
+            .concept-grid { grid-template-columns: 1fr; gap: 40px; }
+            .concept-img { height: 300px; }
+            header { padding: 20px 5%; }
+            nav { display: none; } /* Simplificar nav no mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">LUMINA</a>
+        <nav>
+            <a href="#filosofia">Filosofia</a>
+            <a href="#rituais">Rituais</a>
+            <a href="#tempo">O Tempo</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>A beleza é um <span>estado</span> d'alma.</h1>
+            <p>Tratamentos arquetípicos que revelam sua luz interior, unindo ciência e arte.</p>
+            <a href="#rituais" class="btn-reveal">Descubra</a>
+        </div>
+    </section>
+
+    <section id="filosofia" class="section">
+        <div class="concept-grid">
+            <div class="concept-img"></div>
+            <div class="concept-text">
+                <h2><span>A Nossa Essência</span>Esculpindo Identidades</h2>
+                <p>Não buscamos a perfeição padronizada. Na Lumina, cada traço é uma história. Nossa filosofia arquetípica utiliza a estética avançada para harmonizar quem você é com como você se apresenta ao mundo. É um processo de revelação, não de transformação radical.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="rituais" class="section">
+        <div class="concept-text" style="text-align: center; margin-bottom: 60px;">
+            <h2><span>Experiências</span>Nossos Rituais</h2>
+        </div>
+        <div class="services-list">
+            <div class="service-item">
+                <h3>Aura Glow (Limpeza Biofotônica)</h3>
+                <span>90 min</span>
+            </div>
+            <div class="service-item">
+                <h3>Arquitetura Facial (Preenchimento)</h3>
+                <span>Sessão Única</span>
+            </div>
+            <div class="service-item">
+                <h3>Sculpt & Contour (Drenagem Ancestral)</h3>
+                <span>60 min</span>
+            </div>
+            <div class="service-item">
+                <h3>Alquimia da Pele (Peeling HD)</h3>
+                <span>45 min</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="tempo" class="section time-section">
+        <div class="concept-text">
+            <h2><span>Respeito</span>O Tempo da Beleza</h2>
+        </div>
+        <div class="time-wrap">
+            <p>Atendimento Exclusivo sob Reserva</p>
+            <p style="color: var(--accent);">Terça a Sexta • 10h às 20h</p>
+            <p style="border:none;">Sábado • 09h às 14h</p>
+        </div>
+    </section>
+
+    <a href="https://wa.me/5547997322590?text=Olá,%20gostaria%20de%20agendar%20um%20ritual%20na%20Lumina." class="whatsapp-btn" target="_blank">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M.057 24l1.687-6.162c-1.041-1.804-1.588-3.849-1.588-5.946 0-6.56 5.338-11.898 11.898-11.898 3.18 0 6.17 1.24 8.413 3.488 2.246 2.248 3.483 5.237 3.483 8.417 0 6.56-5.335 11.902-11.902 11.902-1.996 0-3.953-.5-5.688-1.447l-6.303 1.646zm6.383-3.664c1.616.963 3.323 1.47 5.099 1.47 5.703 0 10.347-4.643 10.347-10.343 0-2.762-1.077-5.36-3.033-7.316-1.956-1.956-4.552-3.033-7.313-3.033-5.707 0-10.348 4.641-10.348 10.347 0 1.82.478 3.596 1.383 5.137l-.959 3.502 3.824-.999zm11.38-7.827c-.3-.149-1.778-.878-2.053-.978-.275-.099-.475-.149-.675.149-.2.299-.775.978-.95.178-.175-.201-.35-.3-.65-.449-.3-.15-.316-.016-1.127.355-.76.347-1.277.665-1.534.887-.39.34-.823.76-.823 1.47 0 .615.213 1.147.362 1.396.148.25.76 1.201 1.838 1.667 1.078.466 2.052.317 2.852.198.802-.119 1.778-.727 2.028-1.42.25-.693.25-1.286.175-1.42-.075-.133-.275-.213-.575-.363z"/></svg>
+    </a>
+
+    <footer>
+        <p>&copy; 2026 LUMINA | Arquetipia Estética. Todos os direitos reservados.</p>
+        <p style="font-size: 0.7rem; margin-top: 10px; opacity: 0.5;">A beleza não é o fim, é o meio.</p>
+    </footer>
+
+</body>
+</html>
